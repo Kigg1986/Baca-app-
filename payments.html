@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Payments</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#080e19;
+ padding:22px;
+ text-align:center;
+ border-bottom:3px solid #f5bd32;
+}
+h1{color:#f5bd32}
+.container{
+ max-width:550px;
+ margin:25px auto;
+ padding:22px;
+ background:#1c293c;
+ border-radius:12px;
+}
+h2{color:#f5bd32;text-align:center}
+label{display:block;margin-top:15px}
+input,select{
+ width:100%;
+ padding:13px;
+ margin-top:7px;
+ border-radius:6px;
+ border:0;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:15px;
+ margin-top:22px;
+ background:#f5bd32;
+ border:0;
+ border-radius:6px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.note{
+ background:#29394f;
+ padding:12px;
+ border-radius:6px;
+ margin-top:15px;
+ color:#ddd;
+ font-size:13px;
+}
+#message{margin-top:15px;text-align:center}
+footer{text-align:center;color:#aaa;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Secure Payment Collection Platform</p>
+</header>
+
+<div class="container">
+<h2>Make a Payment</h2>
+
+<form id="paymentForm">
+
+<label>Organisation Name</label>
+<input id="organisation" required
+placeholder="Enter organisation name">
+
+<label>Payment Category</label>
+<select id="category" required>
+<option value="">Select payment</option>
+<option>School Fees</option>
+<option>University Fees</option>
+<option>Event Tickets</option>
+<option>Running Events</option>
+<option>Fundraising</option>
+<option>Church Contributions</option>
+<option>SACCO Contributions</option>
+<option>Rent</option>
+<option>Safari Booking</option>
+<option>Bus Booking</option>
+<option>Other</option>
+</select>
+
+<label>Customer Name</label>
+<input id="customer" required
+placeholder="Enter your name">
+
+<label>Mobile Money Number</label>
+<input id="phone" type="tel" required
+placeholder="07XXXXXXXX">
+
+<label>Amount (UGX)</label>
+<input id="amount" type="number"
+min="500" step="1" required
+placeholder="Enter amount">
+
+<label>Payment Method</label>
+<select id="method" required>
+<option value="">Select method</option>
+<option>MTN Mobile Money</option>
+<option>Airtel Money</option>
+</select>
+
+<button type="submit">Continue Payment</button>
+</form>
+
+<div id="message"></div>
+
+<div class="note">
+<strong>Payment security:</strong>
+This is a demonstration payment page.
+No money will be deducted. Real MTN and
+Airtel payment processing requires approved
+payment API integration.
+</div>
+</div>
+
+<footer>
+© 2026 BACAMIZA LTD | BACA APP
+</footer>
+
+<script>
+document.getElementById("paymentForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const payment={
+  reference:"BACA-"+Date.now(),
+  organisation:document.getElementById("organisation").value,
+  category:document.getElementById("category").value,
+  customer:document.getElementById("customer").value,
+  phone:document.getElementById("phone").value,
+  amount:Number(document.getElementById("amount").value),
+  method:document.getElementById("method").value,
+  date:new Date().toISOString(),
+  status:"Demo - Not Paid"
+ };
+
+ let payments=JSON.parse(
+  localStorage.getItem("bacaPayments")||"[]"
+ );
+
+ payments.push(payment);
+
+ localStorage.setItem(
+  "bacaPayments",JSON.stringify(payments)
+ );
+
+ document.getElementById("message").innerHTML=
+ "<h3>Payment request recorded</h3>"+
+ "<p>Reference: "+payment.reference+"</p>"+
+ "<p>Status: Demo - Not Paid</p>";
+
+ this.reset();
+});
+</script>
+
+</body>
+</html>
