@@ -1,441 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07152e">
-<title>BACA APP | BACAMIZA LTD</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP | Bacamiza Ltd</title>
 <style>
-:root {
-  --navy:#07152e;
-  --blue:#102b52;
-  --gold:#f4bd42;
-  --white:#ffffff;
-  --light:#f3f6fb;
-  --text:#263449;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  font-family:Arial,sans-serif;
-  background:var(--light);
-  color:var(--text);
-  line-height:1.6;
-}
-header {
-  background:var(--navy);
-  color:white;
-  padding:15px 6%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-}
-.logo {font-size:27px;font-weight:bold;color:var(--gold)}
-.logo span {color:white}
-nav {display:flex;gap:18px;flex-wrap:wrap}
-nav a {
-  color:white;text-decoration:none;font-size:14px;
-}
-nav a:hover {color:var(--gold)}
-.hero {
-  background:linear-gradient(120deg,#07152e,#173d70);
-  color:white;text-align:center;padding:75px 6%;
-}
-.hero h1 {font-size:43px;margin-bottom:12px}
-.hero h1 span {color:var(--gold)}
-.hero p {max-width:720px;margin:0 auto 25px}
-.btn {
-  display:inline-block;background:var(--gold);
-  color:var(--navy);padding:12px 23px;
-  border-radius:7px;text-decoration:none;
-  font-weight:bold;border:0;cursor:pointer;
-}
-.btn:hover {background:#ffd36d}
-section {padding:55px 6%}
-.section-title {
-  text-align:center;color:var(--navy);
-  font-size:29px;margin-bottom:10px;
-}
-.subtitle {
-  text-align:center;max-width:700px;
-  margin:0 auto 30px;color:#637087;
-}
-.about {
-  max-width:950px;margin:auto;
-  background:white;padding:30px;
-  border-radius:12px;box-shadow:0 5px 20px #0000000c;
-}
-.about h3 {color:var(--navy);margin-bottom:12px}
-.about p {margin-bottom:13px}
-.services {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-.service {
-  background:white;padding:23px;
-  border-radius:12px;border-bottom:4px solid var(--gold);
-  box-shadow:0 4px 15px #0000000b;
-}
-.service .symbol {font-size:32px}
-.service h3 {color:var(--navy);margin:8px 0}
-.service p {font-size:14px;color:#637087}
-.service a {
-  display:inline-block;margin-top:12px;
-  color:#a66c00;font-weight:bold;text-decoration:none;
-}
-.dark {background:var(--navy);color:white}
-.dark .section-title {color:var(--gold)}
-.dark .subtitle {color:#d2d9e5}
-.features {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:20px;text-align:center;
-}
-.feature {padding:20px}
-.feature h3 {color:var(--gold);margin-bottom:8px}
-.contact-grid {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-  gap:25px;max-width:950px;margin:auto;
-}
-.panel {
-  background:white;padding:25px;border-radius:12px;
-}
-.panel h3 {color:var(--navy);margin-bottom:15px}
-input,select,textarea {
-  width:100%;padding:12px;margin:7px 0 13px;
-  border:1px solid #ccd3df;border-radius:6px;
-  font:inherit;
-}
-label {font-size:14px;font-weight:bold}
-button {font:inherit}
-.notice {font-size:12px;color:#69758a;margin-top:10px}
-footer {
-  background:#040d1c;color:white;
-  text-align:center;padding:30px 6%;
-}
-footer strong {color:var(--gold)}
-@media(max-width:600px) {
-  .hero h1 {font-size:32px}
-  header {justify-content:center}
-  nav {justify-content:center}
-  section {padding:40px 5%}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f8;color:#222}
+header{background:#102b50;color:white;padding:28px 15px;text-align:center}
+header h1{font-size:32px;margin:0}
+header p{margin:10px 0}
+nav{background:#e5a900;padding:13px;text-align:center}
+nav a{color:#102b50;text-decoration:none;font-weight:bold;margin:8px}
+.hero{text-align:center;padding:45px 20px;background:white}
+.hero h2{color:#102b50;font-size:27px}
+.hero p{line-height:1.7;max-width:750px;margin:15px auto}
+.btn{display:inline-block;background:#e5a900;color:#102b50;padding:14px 25px;
+text-decoration:none;border-radius:6px;font-weight:bold;margin:8px}
+main{max-width:1000px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.card h3{color:#102b50}
+footer{background:#102b50;color:white;text-align:center;padding:25px;margin-top:30px}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">BACA<span> APP</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About Us</a>
-    <a href="#services">Services</a>
-    <a href="#register">Register</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<h1>BACA APP</h1>
+<p>Powered by Bacamiza Ltd</p>
+<p>Your Partner in Development</p>
 </header>
 
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="menu.html">Main Menu</a>
+<a href="support.html">Support</a>
+</nav>
+
+<section class="hero">
+<h2>One Platform. Multiple Services. Simple Payments.</h2>
+<p>
+Welcome to BACA APP, a digital platform developed by Bacamiza Ltd
+to simplify payments, bookings, collections and service management.
+We bring organisations, businesses and customers together through
+one convenient platform.
+</p>
+<a class="btn" href="index.html">Register Organisation</a>
+<a class="btn" href="login.html">Get Started</a>
+</section>
+
 <main>
+<h2>Our Services</h2>
+<div class="grid">
+<div class="card"><h3>Education</h3><p>School fees, university fees and institutional collections.</p></div>
+<div class="card"><h3>Events</h3><p>Church contributions, weddings, festivals, fundraising and games.</p></div>
+<div class="card"><h3>Travel and Tourism</h3><p>Bus bookings, air-ticket requests, safaris and tourism services.</p></div>
+<div class="card"><h3>Agriculture</h3><p>Digital payment collection for agricultural services and activities.</p></div>
+<div class="card"><h3>SACCO Services</h3><p>Payment collection and financial contribution management.</p></div>
+<div class="card"><h3>Rent Management</h3><p>Rental payment tracking and tenant management.</p></div>
+</div>
 
-<section class="hero" id="home">
-  <h1>Welcome to <span>BACA APP</span></h1>
-  <p>
-    One convenient digital platform connecting people,
-    businesses and institutions through bookings,
-    registrations, payments and innovative services.
-  </p>
-  <a class="btn" href="#services">Explore Our Services</a>
+<section class="card" style="margin-top:25px">
+<h2>About Bacamiza Ltd</h2>
+<p>
+Bacamiza Ltd is a registered Ugandan company developing practical
+digital solutions that make payments, bookings and collections
+simpler, more accessible and more efficient for organisations,
+businesses and individuals.
+</p>
 </section>
-
-<section id="about">
-  <h2 class="section-title">About BACAMIZA LTD</h2>
-  <p class="subtitle">Your Partner in Development</p>
-
-  <div class="about">
-    <h3>Who We Are</h3>
-    <p>
-      BACAMIZA LTD is a URSB-registered Ugandan technology
-      company committed to transforming how individuals,
-      businesses, institutions and communities connect,
-      transact and manage their daily activities through
-      innovative digital solutions.
-    </p>
-    <p>
-      Through BACA APP, we aim to bring essential services
-      together under one convenient, accessible and
-      user-friendly platform. Our goal is to simplify
-      everyday transactions, improve service delivery
-      and create opportunities through technology.
-    </p>
-    <p>
-      Our platform is designed to serve education,
-      transport, tourism, agriculture, finance,
-      property management, sports, entertainment
-      and business sectors.
-    </p>
-    <p>
-      We aim to make it easier to pay school and university
-      fees, book journeys, register for events, manage
-      rental properties, make SACCO contributions,
-      arrange travel and collect business payments.
-    </p>
-    <p>
-      Our mission is to make everyday transactions
-      simpler, faster and more convenient while
-      promoting transparency, innovation and growth.
-      We are passionate about empowering businesses,
-      supporting institutions and connecting communities.
-    </p>
-    <p>
-      Our vision is to become a trusted digital technology
-      partner connecting multiple industries through
-      one reliable platform.
-    </p>
-    <h3>One Platform. Endless Possibilities.</h3>
-    <strong>BACAMIZA LTD – Your Partner in Development.</strong>
-  </div>
-</section>
-
-<section id="services">
-  <h2 class="section-title">Our Services</h2>
-  <p class="subtitle">
-    Discover a wide range of digital services brought together
-    through BACA APP.
-  </p>
-
-  <div class="services">
-
-    <div class="service">
-      <div class="symbol">🎓</div>
-      <h3>School & University Payments</h3>
-      <p>Convenient collection and tracking of school fees,
-      tuition and institutional payments.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">✈️</div>
-      <h3>Air Ticket Booking</h3>
-      <p>Access flight booking and air travel payment services.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🚌</div>
-      <h3>Bus Ticketing</h3>
-      <p>Bus reservations, ticketing and fare payment services.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🦁</div>
-      <h3>Tourism & Safari</h3>
-      <p>Tourism experiences, safari bookings and travel services.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🌱</div>
-      <h3>Agriculture</h3>
-      <p>Digital agricultural transactions and connections
-      with service providers.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🤝</div>
-      <h3>SACCO Management</h3>
-      <p>Member records, savings, contributions, loan
-      tracking and repayments.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🏠</div>
-      <h3>Rent Management</h3>
-      <p>Tenant records, rent collection, payment tracking
-      and reminders.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">💍</div>
-      <h3>Weddings & Celebrations</h3>
-      <p>Event registrations, bookings and payment collection.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🏃</div>
-      <h3>Running & Marathons</h3>
-      <p>Participant registration, event tickets and
-      payment collection.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">⚽</div>
-      <h3>Sports & Entertainment</h3>
-      <p>Sports ticketing, competitions and entertainment events.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🎟️</div>
-      <h3>Events & Festivals</h3>
-      <p>Concerts, conferences, festivals, ticket sales
-      and registrations.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">⛪</div>
-      <h3>Churches & Fundraising</h3>
-      <p>Contributions, donations and fundraising
-      payment collection.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-    <div class="service">
-      <div class="symbol">🏢</div>
-      <h3>Business Payments</h3>
-      <p>Digital payment collection and transaction
-      management for businesses.</p>
-      <a href="#register">Get Started →</a>
-    </div>
-
-  </div>
-</section>
-
-<section class="dark">
-  <h2 class="section-title">Why Choose BACA APP?</h2>
-  <p class="subtitle">A simpler way to connect, transact and grow.</p>
-  <div class="features">
-    <div class="feature">
-      <h3>Convenience</h3>
-      <p>Access multiple services from one platform.</p>
-    </div>
-    <div class="feature">
-      <h3>Innovation</h3>
-      <p>Modern digital solutions for everyday needs.</p>
-    </div>
-    <div class="feature">
-      <h3>Transparency</h3>
-      <p>Promoting better payment and transaction records.</p>
-    </div>
-    <div class="feature">
-      <h3>Connectivity</h3>
-      <p>Bringing people, organisations and businesses together.</p>
-    </div>
-  </div>
-</section>
-
-<section id="register">
-  <h2 class="section-title">Join BACA APP</h2>
-  <p class="subtitle">
-    Tell us about your organisation or business.
-  </p>
-
-  <div class="contact-grid">
-    <div class="panel">
-      <h3>Organisation Registration</h3>
-      <form id="organisationForm">
-        <label>Organisation Name</label>
-        <input name="organisation" required
-          placeholder="Enter organisation name">
-
-        <label>Organisation Type</label>
-        <select name="type" required>
-          <option value="">Select category</option>
-          <option>School</option>
-          <option>University</option>
-          <option>Church</option>
-          <option>SACCO</option>
-          <option>Business</option>
-          <option>Transport Company</option>
-          <option>Tourism Company</option>
-          <option>Event Organiser</option>
-          <option>Sports Club</option>
-          <option>Property Manager</option>
-          <option>Other</option>
-        </select>
-
-        <label>Contact Person</label>
-        <input name="contact" required placeholder="Full name">
-
-        <label>Phone Number</label>
-        <input name="phone" required placeholder="Phone number">
-
-        <label>Email Address</label>
-        <input name="email" type="email" placeholder="Email">
-
-        <button class="btn" type="submit">Submit Registration</button>
-        <p class="notice">Demonstration form. Registration is not
-        yet submitted to a live database.</p>
-      </form>
-    </div>
-
-    <div class="panel">
-      <h3>Contact BACAMIZA LTD</h3>
-      <form id="contactForm">
-        <label>Your Name</label>
-        <input name="name" required placeholder="Your name">
-
-        <label>Phone Number</label>
-        <input name="phone" required placeholder="Your phone">
-
-        <label>Message</label>
-        <textarea name="message" rows="5" required
-          placeholder="How can we help you?"></textarea>
-
-        <button class="btn" type="submit">Send Message</button>
-        <p class="notice">Demonstration form. Messages are not
-        yet delivered to BACAMIZA LTD.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer id="contact">
-  <div class="logo">BACA APP</div>
-  <p><strong>BACAMIZA LTD</strong></p>
-  <p>Your Partner in Development.</p>
-  <p>One Platform. Endless Possibilities.</p>
-  <p style="margin-top:15px;font-size:12px">
-    © <span id="year"></span> BACAMIZA LTD. All rights reserved.
-  </p>
+<footer>
+<h3>BACA APP</h3>
+<p>Powered by Bacamiza Ltd</p>
+<p>Your Partner in Development</p>
+<p>© 2026 Bacamiza Ltd. All rights reserved.</p>
 </footer>
-
-<script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-document.getElementById("organisationForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-  alert("Thank you for your interest in BACA APP. " +
-        "This is a demonstration form and your registration " +
-        "has not yet been submitted.");
-  this.reset();
-});
-
-document.getElementById("contactForm")
-.addEventListener("submit", function(event) {
-  event.preventDefault();
-  alert("Thank you for contacting BACAMIZA LTD. " +
-        "This demonstration form does not send messages yet.");
-  this.reset();
-});
-</script>
-
 </body>
 </html>
+
+      
+    
+    
+    
+      
+
+
+
+
 
  
