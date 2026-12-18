@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Transactions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#080e19;padding:20px;border-bottom:3px solid #f5bd32}
+h1,h2{color:#f5bd32}
+main{max-width:950px;margin:auto;padding:20px}
+.card{background:#1c293c;padding:20px;border-radius:10px;margin-bottom:20px}
+input{padding:12px;width:100%;border:0;border-radius:6px;margin:10px 0}
+button{padding:12px;background:#f5bd32;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #526078}
+th{color:#f5bd32}
+.wrap{overflow-x:auto}
+#receipt{background:white;color:#111;padding:25px;margin-top:20px;display:none}
+#receipt h2{color:#111}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Transaction History & Digital Receipts</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Find Transaction</h2>
+<input id="search" placeholder="Enter transaction reference or customer name">
+<button onclick="searchTransaction()">Search</button>
+<button onclick="showAll()">Show All Transactions</button>
+</div>
+
+<div class="card">
+<h2>Transaction Records</h2>
+<div class="wrap">
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Customer</th>
+<th>Organisation</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Receipt</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</div>
+
+<div id="receipt">
+<h2>BACA APP</h2>
+<p>Digital Payment Receipt</p>
+<hr>
+<div id="receiptDetails"></div>
+<p>Thank you for using BACA APP.</p>
+<p>BACAMIZA LTD</p>
+<button onclick="window.print()">Print Receipt</button>
+</div>
+
+<p style="color:#aaa;font-size:12px">
+Demonstration records only. Payment verification and secure database integration are pending.
+</p>
+
+</main>
+
+<script>
+let allPayments=[];
+
+function loadPayments(){
+try{
+allPayments=JSON.parse(
+localStorage.getItem("bacaPayments")||"[]"
+);
+}catch(e){allPayments=[]}
+showRecords(allPayments);
+}
+
+function safe(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function showRecords(data){
+let html="";
+
+if(data.length===0){
+html="<tr><td colspan='6'>No transactions found.</td></tr>";
+}
+
+data.forEach((p,index)=>{
+html+=`
+<tr>
+<td>${safe(p.reference)}</td>
+<td>${safe(p.customer)}</td>
+<td>${safe(p.organisation)}</td>
+<td>UGX ${Number(p.amount||0).toLocaleString("en-UG")}</td>
+<td>${safe(p.status)}</td>
+<td><button onclick="printReceipt(${index})">View</button></td>
+</tr>`;
+});
+
+document.getElementById("records").innerHTML=html;
+}
+
+function searchTransaction(){
+let q=document.getElementById("search").value.toLowerCase();
+
+let results=allPayments.filter(p=>
+String(p.reference).toLowerCase().includes(q)||
+String(p.customer).toLowerCase().includes(q)||
+String(p.organisation).toLowerCase().includes(q)
+);
+
+showRecords(results);
+}
+
+function showAll(){
+document.getElementById("search").value="";
+showRecords(allPayments);
+}
+
+function printReceipt(index){
+let p=allPayments[index];
+if(!p)return;
+
+document.getElementById("receiptDetails").innerHTML=`
+<p><b>Reference:</b> ${safe(p.reference)}</p>
+<p><b>Customer:</b> ${safe(p.customer)}</p>
+<p><b>Organisation:</b> ${safe(p.organisation)}</p>
+<p><b>Category:</b> ${safe(p.category)}</p>
+<p><b>Amount:</b> UGX ${Number(p.amount||0).toLocaleString("en-UG")}</p>
+<p><b>Payment method:</b> ${safe(p.method)}</p>
+<p><b>Status:</b> ${safe(p.status)}</p>
+<p><b>Date:</b> ${safe(p.date)}</p>
+`;
+
+document.getElementById("receipt").style.display="block";
+window.print();
+}
+
+loadPayments();
+</script>
+
+</body>
+  </html>
+  
