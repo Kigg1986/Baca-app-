@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Revenue Management</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#080e19;padding:20px;border-bottom:3px solid #f5bd32}
+h1,h2{color:#f5bd32}
+main{max-width:950px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+.card{background:#1c293c;padding:20px;border-radius:10px}
+.card h3{color:#f5bd32;font-size:14px}
+.card p{font-size:22px;font-weight:bold}
+input{width:100%;padding:13px;margin:8px 0;border:0;border-radius:6px}
+button{padding:12px;background:#f5bd32;border:0;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:10px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #526078}
+th{color:#f5bd32}
+.wrap{overflow-x:auto;background:#1c293c;padding:12px;border-radius:10px}
+.note{background:#29394f;padding:15px;border-radius:8px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Commission & Revenue Management</p>
+</header>
+
+<main>
+
+<h2>Revenue Overview</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Total Collections</h3>
+<p id="total">UGX 0</p>
+</div>
+
+<div class="card">
+<h3>BACA Commission</h3>
+<p id="earned">UGX 0</p>
+</div>
+
+<div class="card">
+<h3>Organisation Balance</h3>
+<p id="balance">UGX 0</p>
+</div>
+
+<div class="card">
+<h3>Recorded Transactions</h3>
+<p id="count">0</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>Commission Settings</h2>
+<label>Commission Percentage (%)</label>
+<input type="number" id="rate" min="0" max="100" step="0.1" value="2">
+<button onclick="calculate()">Calculate Revenue</button>
+</div>
+
+<h2>Organisation Revenue Breakdown</h2>
+
+<div class="wrap">
+<table>
+<thead>
+<tr>
+<th>Organisation</th>
+<th>Collections</th>
+<th>BACA Commission</th>
+<th>Organisation Balance</th>
+</tr>
+</thead>
+<tbody id="breakdown"></tbody>
+</table>
+</div>
+
+<div class="note">
+<h3>Important</h3>
+<p>This is a demonstration revenue calculator. The 2% rate is illustrative, not an agreed or activated fee.</p>
+<p>No money is transferred, deducted or paid out by this page.</p>
+<p>Actual commissions and payouts require secure backend processing, payment-provider confirmation and agreed organisation terms.</p>
+</div>
+
+</main>
+
+<script>
+function getData(key){
+try{
+return JSON.parse(localStorage.getItem(key)||"[]");
+}catch(e){return []}
+}
+
+function money(n){
+return "UGX "+Math.round(n).toLocaleString("en-UG");
+}
+
+function calculate(){
+let payments=getData("bacaPayments");
+let rate=Number(document.getElementById("rate").value);
+
+if(!Number.isFinite(rate)||rate<0||rate>100){
+alert("Enter a percentage between 0 and 100.");
+return;
+}
+
+let total=0;
+let groups={};
+
+payments.forEach(p=>{
+let amount=Number(p.amount)||0;
+total+=amount;
+let name=String(p.organisation||"Unknown");
+
+if(!groups[name])groups[name]=0;
+groups[name]+=amount;
+});
+
+let commission=total*rate/100;
+let balance=total-commission;
+
+document.getElementById("total").innerText=money(total);
+document.getElementById("earned").innerText=money(commission);
+document.getElementById("balance").innerText=money(balance);
+document.getElementById("count").innerText=payments.length;
+
+let html="";
+Object.keys(groups).forEach(name=>{
+let collected=groups[name];
+let fee=collected*rate/100;
+
+html+="<tr><td>"+escapeHTML(name)+"</td>"+
+"<td>"+money(collected)+"</td>"+
+"<td>"+money(fee)+"</td>"+
+"<td>"+money(collected-fee)+"</td></tr>";
+});
+
+document.getElementById("breakdown").innerHTML=
+html||"<tr><td colspan='4'>No records available.</td></tr>";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+calculate();
+</script>
+
+</body>
+  </html>
+  
