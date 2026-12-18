@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP - Settings</title>
+<style>
+body{font-family:Arial;background:#f3f5f8;margin:0;color:#222}
+header{background:#102b50;color:white;padding:20px;text-align:center}
+main{max-width:700px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin-bottom:18px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+label{display:block;margin-top:14px;font-weight:bold}
+input,select{width:100%;padding:12px;margin-top:7px;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
+button{background:#e5a900;color:#102b50;border:0;padding:13px 20px;border-radius:6px;font-weight:bold;margin-top:18px}
+.note{background:#fff4d6;padding:12px;border-radius:6px}
+</style>
+</head>
+<body>
+<header>
+<h1>BACA APP</h1>
+<p>Platform Settings</p>
+</header>
+<main>
+<div class="card">
+<h2>Company Information</h2>
+<label>Company Name</label>
+<input id="company" value="Bacamiza Ltd">
+<label>Platform Name</label>
+<input id="platform" value="BACA APP">
+<label>Company Tagline</label>
+<input id="tagline" value="Your Partner in Development">
+<label>Currency</label>
+<select id="currency">
+<option value="UGX">Ugandan Shillings (UGX)</option>
+</select>
+<button onclick="saveSettings()">Save Settings</button>
+<p id="message"></p>
+</div>
+<div class="card">
+<h2>Payment Configuration</h2>
+<label>Payment Collection Model</label>
+<input value="Central collection account with organisation payouts" readonly>
+<label>Revenue Model</label>
+<input value="Percentage commission" readonly>
+<label>Illustrative Commission Rate</label>
+<input value="2% - Demo only" readonly>
+<p class="note">Real payment collection, commission deductions and organisation payouts require approved payment-provider integration and secure backend configuration.</p>
+</div>
+</main>
+<script>
+function saveSettings(){
+const settings={
+company:document.getElementById("company").value,
+platform:document.getElementById("platform").value,
+tagline:document.getElementById("tagline").value,
+currency:document.getElementById("currency").value
+};
+localStorage.setItem("bacaSettings",JSON.stringify(settings));
+document.getElementById("message").textContent="Settings saved on this device.";
+}
+const saved=JSON.parse(localStorage.getItem("bacaSettings")||"null");
+if(saved){
+document.getElementById("company").value=saved.company||"Bacamiza Ltd";
+document.getElementById("platform").value=saved.platform||"BACA APP";
+document.getElementById("tagline").value=saved.tagline||"Your Partner in Development";
+document.getElementById("currency").value=saved.currency||"UGX";
+}
+</script>
+</body>
+  </html>
+  
