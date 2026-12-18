@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#101827;color:white}
+header{background:#080e19;padding:20px;border-bottom:3px solid #f5bd32}
+header h1{color:#f5bd32;margin:0}
+main{max-width:1000px;margin:auto;padding:20px}
+h2{color:#f5bd32}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card{background:#1c293c;padding:20px;border-radius:10px}
+.card h3{font-size:14px;color:#f5bd32}
+.card p{font-size:23px;font-weight:bold}
+button{padding:12px;background:#f5bd32;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions button{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:12px;border-bottom:1px solid #526078;text-align:left}
+.tablewrap{overflow-x:auto;background:#1c293c;padding:12px;border-radius:10px}
+.notice{background:#29394f;padding:15px;border-radius:8px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Administrator Control Centre | BACAMIZA LTD</p>
+</header>
+
+<main>
+
+<h2>Admin Overview</h2>
+
+<div class="grid">
+<div class="card">
+<h3>Organisations</h3>
+<p id="orgCount">0</p>
+</div>
+
+<div class="card">
+<h3>Transactions</h3>
+<p id="transactionCount">0</p>
+</div>
+
+<div class="card">
+<h3>Total Collections</h3>
+<p id="collections">UGX 0</p>
+</div>
+
+<div class="card">
+<h3>Potential Commission</h3>
+<p id="commission">UGX 0</p>
+</div>
+</div>
+
+<h2>Management Services</h2>
+
+<div class="actions">
+<button onclick="showOrganisations()">Organisations</button>
+<button onclick="showPayments()">Transactions</button>
+<button onclick="showReports()">Reports</button>
+<button onclick="showPayouts()">Payouts</button>
+</div>
+
+<div class="notice">
+<h3>Platform Management</h3>
+<p id="information">
+Welcome to BACA APP administration.
+Select a management service above.
+</p>
+</div>
+
+<h2>Recent Transactions</h2>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Customer</th>
+<th>Organisation</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="paymentRows">
+<tr><td colspan="5">No transactions recorded.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p style="color:#aaa;font-size:12px">
+Demonstration dashboard. Data is stored locally in this browser only.
+</p>
+
+</main>
+
+<script>
+function getData(key){
+ try{
+ return JSON.parse(localStorage.getItem(key)||"[]");
+ }catch(e){return []}
+}
+
+function money(value){
+ return "UGX "+Number(value).toLocaleString("en-UG");
+}
+
+function refreshDashboard(){
+ const orgs=getData("bacaOrganisations");
+ const payments=getData("bacaPayments");
+
+ const total=payments.reduce((sum,p)=>
+ sum+(Number(p.amount)||0),0);
+
+ const commission=total*0.02;
+
+ document.getElementById("orgCount").innerText=orgs.length;
+ document.getElementById("transactionCount").innerText=payments.length;
+ document.getElementById("collections").innerText=money(total);
+ document.getElementById("commission").innerText=money(commission);
+
+ const rows=document.getElementById("paymentRows");
+
+ if(payments.length===0){
+ rows.innerHTML="<tr><td colspan='5'>No transactions recorded.</td></tr>";
+ return;
+ }
+
+ rows.innerHTML=payments.slice().reverse().map(p=>
+ "<tr><td>"+escapeHTML(p.reference)+"</td>"+
+ "<td>"+escapeHTML(p.customer)+"</td>"+
+ "<td>"+escapeHTML(p.organisation)+"</td>"+
+ "<td>"+money(p.amount)+"</td>"+
+ "<td>"+escapeHTML(p.status)+"</td></tr>"
+ ).join("");
+}
+
+function escapeHTML(value){
+ return String(value||"").replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function showOrganisations(){
+ const orgs=getData("bacaOrganisations");
+ document.getElementById("information").innerText=
+ "Registered organisations: "+orgs.length+
+ ". This demonstration shows records saved on this browser.";
+}
+
+function showPayments(){
+ document.getElementById("information").innerText=
+ "Payment records: "+getData("bacaPayments").length+
+ ". These are demonstration records, not confirmed payments.";
+}
+
+function showReports(){
+ document.getElementById("information").innerText=
+ "Reports are calculated from locally stored demonstration records.";
+}
+
+function showPayouts(){
+ document.getElementById("information").innerText=
+ "Payout processing is not yet connected. Secure payment API and backend integration are required.";
+}
+
+refreshDashboard();
+</script>
+
+</body>
+  </html>
+  
