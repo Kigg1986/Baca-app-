@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Notifications</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#080e19;padding:20px;border-bottom:3px solid #f5bd32}
+h1,h2{color:#f5bd32}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#1c293c;padding:20px;border-radius:10px;margin-bottom:20px}
+label{display:block;margin-top:15px}
+input,select,textarea{
+width:100%;padding:13px;margin-top:7px;
+border:0;border-radius:6px;font-size:15px;
+}
+textarea{min-height:100px}
+button{
+padding:12px 18px;background:#f5bd32;
+border:0;border-radius:6px;font-weight:bold;
+cursor:pointer;margin-top:12px;
+}
+.notification{
+background:#29394f;padding:15px;
+border-radius:8px;margin-top:12px;
+border-left:4px solid #f5bd32;
+}
+.notification small{color:#bbb}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Notification & Communication Centre</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Create Notification</h2>
+
+<form id="notificationForm">
+
+<label>Notification Type</label>
+<select id="type" required>
+<option value="">Select type</option>
+<option>Payment Confirmation</option>
+<option>Booking Confirmation</option>
+<option>Ticket Purchase</option>
+<option>Payout Update</option>
+<option>Organisation Alert</option>
+<option>General Announcement</option>
+</select>
+
+<label>Recipient Name</label>
+<input id="recipient" required placeholder="Enter recipient name">
+
+<label>Recipient Email</label>
+<input type="email" id="email" placeholder="Enter email address">
+
+<label>Mobile Number</label>
+<input type="tel" id="phone" placeholder="Enter mobile number">
+
+<label>Notification Message</label>
+<textarea id="message" required placeholder="Write your notification"></textarea>
+
+<button type="submit">Save Notification</button>
+</form>
+
+<div id="feedback"></div>
+</div>
+
+<div class="card">
+<h2>Notification History</h2>
+<div class="actions">
+<button onclick="displayNotifications()">Refresh</button>
+<button onclick="clearNotifications()">Clear Demo History</button>
+</div>
+<div id="history"></div>
+</div>
+
+<p style="color:#aaa;font-size:12px">
+Demonstration only. Notifications are stored in this browser.
+SMS and email delivery are not yet connected.
+</p>
+
+</main>
+
+<script>
+function getNotifications(){
+try{
+return JSON.parse(localStorage.getItem("bacaNotifications")||"[]");
+}catch(e){return []}
+}
+
+function safe(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+document.getElementById("notificationForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+
+let notification={
+reference:"BACA-NOT-"+Date.now(),
+type:document.getElementById("type").value,
+recipient:document.getElementById("recipient").value,
+email:document.getElementById("email").value,
+phone:document.getElementById("phone").value,
+message:document.getElementById("message").value,
+date:new Date().toLocaleString(),
+status:"Saved - Not Sent"
+};
+
+let records=getNotifications();
+records.push(notification);
+
+localStorage.setItem(
+"bacaNotifications",JSON.stringify(records)
+);
+
+document.getElementById("feedback").innerHTML=
+"<p style='color:#f5bd32'>Notification saved. It has not been sent.</p>";
+
+this.reset();
+displayNotifications();
+});
+
+function displayNotifications(){
+let records=getNotifications();
+let history=document.getElementById("history");
+
+if(records.length===0){
+history.innerHTML="<p>No notifications recorded.</p>";
+return;
+}
+
+history.innerHTML=records.slice().reverse().map(n=>`
+<div class="notification">
+<strong>${safe(n.type)}</strong>
+<p>To: ${safe(n.recipient)}</p>
+<p>${safe(n.message)}</p>
+<small>${safe(n.date)} | ${safe(n.status)}</small>
+</div>
+`).join("");
+}
+
+function clearNotifications(){
+if(confirm("Delete all demonstration notifications?")){
+localStorage.removeItem("bacaNotifications");
+displayNotifications();
+}
+}
+
+displayNotifications();
+</script>
+
+</body>
+  </html>
+  
