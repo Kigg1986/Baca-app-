@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP - Reports</title>
+<style>
+body{font-family:Arial;background:#f2f4f7;margin:0;color:#222}
+header{background:#102b50;color:white;text-align:center;padding:20px}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;margin-bottom:15px;border-radius:10px;box-shadow:0 2px 8px #ddd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.number{font-size:25px;font-weight:bold;color:#102b50}
+button{background:#e5a900;padding:12px;border:0;border-radius:6px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>BACA APP</h1>
+<p>Reports and Analytics</p>
+</header>
+<main>
+<div class="card">
+<h2>Platform Overview</h2>
+<div class="grid">
+<div><p>Organisations</p><div class="number" id="orgs">0</div></div>
+<div><p>Demo Payments</p><div class="number" id="payments">0</div></div>
+<div><p>Demo Bookings</p><div class="number" id="bookings">0</div></div>
+<div><p>Demo Payout Requests</p><div class="number" id="payouts">0</div></div>
+</div>
+</div>
+<div class="card">
+<h2>Payment Summary</h2>
+<p>Total recorded demo amount:</p>
+<div class="number" id="total">UGX 0</div>
+<p>Illustrative commission at 2%:</p>
+<div class="number" id="commission">UGX 0</div>
+<p><small>These figures are local demo records, not confirmed transactions or earnings.</small></p>
+</div>
+<div class="card">
+<h2>Reports</h2>
+<button onclick="window.print()">Print Report</button>
+</div>
+</main>
+<script>
+const read=(key)=>JSON.parse(localStorage.getItem(key)||"[]");
+const orgs=read("bacaOrganisations");
+const payments=read("bacaPayments");
+const bookings=read("bacaBookings");
+const payouts=read("bacaPayouts");
+const amount=payments.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+document.getElementById("orgs").textContent=orgs.length;
+document.getElementById("payments").textContent=payments.length;
+document.getElementById("bookings").textContent=bookings.length;
+document.getElementById("payouts").textContent=payouts.length;
+document.getElementById("total").textContent="UGX "+amount.toLocaleString();
+document.getElementById("commission").textContent="UGX "+(amount*.02).toLocaleString();
+</script>
+</body>
+  </html>
+  
