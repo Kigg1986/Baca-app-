@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACA APP Bookings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{background:#080e19;padding:20px;border-bottom:3px solid #f5bd32}
+h1,h2{color:#f5bd32}
+main{max-width:900px;margin:auto;padding:20px}
+.card{background:#1c293c;padding:20px;border-radius:10px;margin-bottom:20px}
+label{display:block;margin-top:14px}
+input,select{width:100%;padding:13px;margin-top:7px;border:0;border-radius:6px;font-size:15px}
+button{padding:13px;background:#f5bd32;border:0;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #526078}
+th{color:#f5bd32}
+.wrap{overflow-x:auto}
+.note{background:#29394f;padding:15px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>BACA APP</h1>
+<p>Booking & Ticket Management</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Make a Booking</h2>
+
+<form id="bookingForm">
+
+<label>Booking Category</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Football Match</option>
+<option>Running Event</option>
+<option>Marathon</option>
+<option>Fundraising Event</option>
+<option>Festival</option>
+<option>Wedding</option>
+<option>Bus Booking</option>
+<option>Safari Booking</option>
+<option>Air Ticket Request</option>
+<option>Other</option>
+</select>
+
+<label>Event or Service Name</label>
+<input id="service" required placeholder="Enter event or service name">
+
+<label>Customer Name</label>
+<input id="customer" required placeholder="Enter customer name">
+
+<label>Telephone Number</label>
+<input id="phone" type="tel" required placeholder="07XXXXXXXX">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter email">
+
+<label>Booking Date</label>
+<input id="date" type="date" required>
+
+<label>Number of Tickets or Persons</label>
+<input id="quantity" type="number" min="1" max="100" value="1" required>
+
+<label>Amount (UGX)</label>
+<input id="amount" type="number" min="0" step="1" required placeholder="Enter amount">
+
+<button type="submit">Submit Booking</button>
+</form>
+
+<div id="message"></div>
+</div>
+
+<div class="card">
+<h2>Booking Records</h2>
+<div class="wrap">
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Service</th>
+<th>Customer</th>
+<th>Date</th>
+<th>Quantity</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</div>
+
+<div class="note">
+<strong>Important:</strong> This is a demonstration booking system.
+Bookings are saved locally in this browser. No ticket is issued,
+seat is reserved or payment confirmed. Live booking and ticket
+verification require a secure shared database and payment integration.
+</div>
+
+</main>
+
+<script>
+function getBookings(){
+try{
+return JSON.parse(localStorage.getItem("bacaBookings")||"[]");
+}catch(e){return []}
+}
+
+function safe(value){
+return String(value||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+document.getElementById("bookingForm")
+.addEventListener("submit",function(e){
+e.preventDefault();
+
+let booking={
+reference:"BACA-BOOK-"+Date.now(),
+category:document.getElementById("category").value,
+service:document.getElementById("service").value,
+customer:document.getElementById("customer").value,
+phone:document.getElementById("phone").value,
+email:document.getElementById("email").value,
+date:document.getElementById("date").value,
+quantity:Number(document.getElementById("quantity").value),
+amount:Number(document.getElementById("amount").value),
+status:"Demo - Unconfirmed"
+};
+
+let bookings=getBookings();
+bookings.push(booking);
+
+localStorage.setItem("bacaBookings",JSON.stringify(bookings));
+
+document.getElementById("message").innerHTML=
+"<p style='color:#f5bd32'>Booking recorded! Reference: "+
+safe(booking.reference)+"</p><p>Not yet confirmed.</p>";
+
+this.reset();
+displayBookings();
+});
+
+function displayBookings(){
+let bookings=getBookings();
+let html="";
+
+if(bookings.length===0){
+html="<tr><td colspan='7'>No bookings recorded.</td></tr>";
+}
+
+bookings.slice().reverse().forEach(b=>{
+html+=`<tr>
+<td>${safe(b.reference)}</td>
+<td>${safe(b.service)}</td>
+<td>${safe(b.customer)}</td>
+<td>${safe(b.date)}</td>
+<td>${b.quantity}</td>
+<td>UGX ${Number(b.amount).toLocaleString("en-UG")}</td>
+<td>${safe(b.status)}</td>
+</tr>`;
+});
+
+document.getElementById("records").innerHTML=html;
+}
+
+displayBookings();
+</script>
+
+</body>
+  </html>
+  
