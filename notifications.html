@@ -147,7 +147,7 @@ history.innerHTML=records.slice().reverse().map(n=>`
 <div class="notification">
 <strong>${safe(n.type)}</strong>
 <p>To: ${safe(n.recipient)}</p>
-<p>${safe(n.message)}</p>
+<p>${safe(n.message)}</p><small>Email: ${safe(n.email||"Not provided")} | Phone: ${safe(n.phone||"Not provided")}</small>
 <small>${safe(n.date)} | ${safe(n.status)}</small>
 </div>
 `).join("");
