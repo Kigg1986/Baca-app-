@@ -41,7 +41,7 @@ item.className="ticket";
 item.innerHTML=`
 <h3>BACA APP - DEMO TICKET</h3>
 <p><b>Booking:</b> ${i+1}</p>
-<p><b>Service/Event:</b> ${safe(b.event)}</p>
+<p><b>Service/Event:</b> ${safe(b.service || b.event)}</p>
 <p><b>Customer:</b> ${safe(b.customer)}</p>
 <p><b>Phone:</b> ${safe(b.phone)}</p>
 <p><b>Date:</b> ${safe(b.date)}</p>
