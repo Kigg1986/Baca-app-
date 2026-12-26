@@ -4,167 +4,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BACA APP Payments</title>
+<title>BACA APP - Payments</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#101827;
- color:white;
+* {
+  box-sizing: border-box;
 }
-header{
- background:#080e19;
- padding:22px;
- text-align:center;
- border-bottom:3px solid #f5bd32;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
 }
-h1{color:#f5bd32}
-.container{
- max-width:550px;
- margin:25px auto;
- padding:22px;
- background:#1c293c;
- border-radius:12px;
+
+header {
+  background: #080e19;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 3px solid #f5b400;
 }
-h2{color:#f5bd32;text-align:center}
-label{display:block;margin-top:15px}
-input,select{
- width:100%;
- padding:13px;
- margin-top:7px;
- border-radius:6px;
- border:0;
- font-size:16px;
+
+header h1 {
+  margin: 0;
+  color: #f5b400;
 }
-button{
- width:100%;
- padding:15px;
- margin-top:22px;
- background:#f5bd32;
- border:0;
- border-radius:6px;
- font-size:17px;
- font-weight:bold;
- cursor:pointer;
+
+header p {
+  margin-bottom: 0;
+  color: #ccc;
 }
-.note{
- background:#29394f;
- padding:12px;
- border-radius:6px;
- margin-top:15px;
- color:#ddd;
- font-size:13px;
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
 }
-#message{margin-top:15px;text-align:center}
-footer{text-align:center;color:#aaa;padding:20px}
+
+.card {
+  background: #1c293b;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #f5b400;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #f5b400;
+  color: #101827;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffd04a;
+}
+
+.notice {
+  background: #263b32;
+  padding: 13px;
+  border-radius: 7px;
+  color: #b8f5c8;
+  font-size: 14px;
+}
+
+#message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 7px;
+  display: none;
+  background: #263b32;
+  color: #b8f5c8;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #aaa;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>BACA APP</h1>
-<p>Secure Payment Collection Platform</p>
+  <h1>BACA APP</h1>
+  <p>Payments & Collections</p>
+  <p>By Bacamiza Ltd</p>
 </header>
 
 <div class="container">
-<h2>Make a Payment</h2>
 
-<form id="paymentForm">
+  <div class="card">
+    <h2>Make a Payment</h2>
 
-<label>Organisation Name</label>
-<input id="organisation" required
-placeholder="Enter organisation name">
+    <form id="paymentForm">
 
-<label>Payment Category</label>
-<select id="category" required>
-<option value="">Select payment</option>
-<option>School Fees</option>
-<option>University Fees</option>
-<option>Event Tickets</option>
-<option>Running Events</option>
-<option>Fundraising</option>
-<option>Church Contributions</option>
-<option>SACCO Contributions</option>
-<option>Rent</option>
-<option>Safari Booking</option>
-<option>Bus Booking</option>
-<option>Other</option>
-</select>
+      <label>Full Name</label>
+      <input type="text" id="fullname"
+        placeholder="Enter your full name" required>
 
-<label>Customer Name</label>
-<input id="customer" required
-placeholder="Enter your name">
+      <label>Phone Number</label>
+      <input type="tel" id="phone"
+        placeholder="07XXXXXXXX" required>
 
-<label>Mobile Money Number</label>
-<input id="phone" type="tel" required
-placeholder="07XXXXXXXX">
+      <label>Organisation / School</label>
+      <input type="text" id="organisation"
+        placeholder="Enter organisation name" required>
 
-<label>Amount (UGX)</label>
-<input id="amount" type="number"
-min="500" step="1" required
-placeholder="Enter amount">
+      <label>Payment Category</label>
+      <select id="category" required>
+        <option value="">Select payment category</option>
+        <option>School Fees</option>
+        <option>Church Contributions</option>
+        <option>Events and Festivals</option>
+        <option>University Fees</option>
+        <option>Transport</option>
+        <option>Rent</option>
+        <option>SACCO Contributions</option>
+        <option>Other Payments</option>
+      </select>
 
-<label>Payment Method</label>
-<select id="method" required>
-<option value="">Select method</option>
-<option>MTN Mobile Money</option>
-<option>Airtel Money</option>
-</select>
+      <label>Amount (UGX)</label>
+      <input type="number" id="amount"
+        placeholder="Enter amount" min="1" required>
 
-<button type="submit">Continue Payment</button>
-</form>
+      <label>Payment Method</label>
+      <select id="method" required>
+        <option value="">Choose payment method</option>
+        <option>MTN Mobile Money</option>
+        <option>Airtel Money</option>
+      </select>
 
-<div id="message"></div>
+      <button type="submit">Continue to Payment</button>
 
-<div class="note">
-<strong>Payment security:</strong>
-This is a demonstration payment page.
-No money will be deducted. Real MTN and
-Airtel payment processing requires approved
-payment API integration.
-</div>
+    </form>
+
+    <div id="message"></div>
+  </div>
+
+  <div class="card">
+    <h2>Payment Security</h2>
+    <div class="notice">
+      This is a demonstration payment page.
+      No money will be deducted. Real MTN Mobile Money
+      and Airtel Money transactions require approved
+      payment API integration.
+    </div>
+  </div>
+
 </div>
 
 <footer>
-© 2026 BACAMIZA LTD | BACA APP
+  © 2026 Bacamiza Ltd. All Rights Reserved.
+  <br>
+  Your Partner in Development.
+  <br>
+  Support: bacamizaprojects@gmail.com
 </footer>
 
 <script>
 document.getElementById("paymentForm")
-.addEventListener("submit",function(e){
- e.preventDefault();
+.addEventListener("submit", function(event) {
 
- const payment={
-  reference:"BACA-"+Date.now(),
-  organisation:document.getElementById("organisation").value,
-  category:document.getElementById("category").value,
-  customer:document.getElementById("customer").value,
-  phone:document.getElementById("phone").value,
-  amount:Number(document.getElementById("amount").value),
-  method:document.getElementById("method").value,
-  date:new Date().toISOString(),
-  status:"Demo - Not Paid"
- };
+  event.preventDefault();
 
- let payments=JSON.parse(
-  localStorage.getItem("bacaPayments")||"[]"
- );
+  const name = document.getElementById("fullname").value;
+  const phone = document.getElementById("phone").value;
+  const organisation = document.getElementById("organisation").value;
+  const category = document.getElementById("category").value;
+  const amount = document.getElementById("amount").value;
+  const method = document.getElementById("method").value;
 
- payments.push(payment);
+  const message = document.getElementById("message");
 
- localStorage.setItem(
-  "bacaPayments",JSON.stringify(payments)
- );
-
- document.getElementById("message").innerHTML=
- "<h3>Payment request recorded</h3>"+
- "<p>Reference: "+payment.reference+"</p>"+
- "<p>Status: Demo - Not Paid</p>";
-
- this.reset();
+  message.style.display = "block";
+  message.innerHTML =
+    "<strong>Payment demonstration created!</strong><br><br>" +
+    "Name: " + escapeHTML(name) + "<br>" +
+    "Phone: " + escapeHTML(phone) + "<br>" +
+    "Organisation: " + escapeHTML(organisation) + "<br>" +
+    "Category: " + escapeHTML(category) + "<br>" +
+    "Amount: UGX " + Number(amount).toLocaleString("en-UG") + "<br>" +
+    "Method: " + escapeHTML(method) +
+    "<br><br>No money has been deducted. Live payment integration is still required.";
 });
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
 </script>
 
 </body>
 </html>
+
+
+
